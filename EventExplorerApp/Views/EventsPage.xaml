@@ -1,12 +1,62 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="EventExplorerApp.Views.EventsPage"
-             Title="EventsPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    x:Class="EventExplorerApp.Views.EventsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:components="clr-namespace:EventExplorerApp.Components"
+    Title="Events">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+        <VerticalStackLayout
+            Padding="24,24,24,40"
+            Spacing="24"
+            MaximumWidthRequest="760"
+            HorizontalOptions="Center">
+
+            <VerticalStackLayout Spacing="8">
+                <Label
+                    Text="UPCOMING EVENTS"
+                    FontAttributes="Bold"
+                    FontSize="13"
+                    CharacterSpacing="2.2"
+                    TextColor="{StaticResource Primary}" />
+            </VerticalStackLayout>
+
+            <components:EventCardView
+                EventIcon="&#x1F4F1;"
+                IconBackgroundColor="#DCEBFF"
+                EventName="Mobile App Development Workshop"
+                EventDate="Saturday, 15 August 2026 - 10:00 AM"
+                Location="Auckland CBD, Auckland"
+                Category="TECHNOLOGY"
+                ViewDetailsClicked="OnViewDetailsClicked" />
+
+            <components:EventCardView
+                EventIcon="&#x26BD;"
+                IconBackgroundColor="#DFF5E5"
+                EventName="Community Sports Day"
+                EventDate="Saturday, 22 August 2026 - 9:00 AM"
+                Location="Western Springs, Auckland"
+                Category="SPORTS"
+                ViewDetailsClicked="OnViewDetailsClicked" />
+
+            <components:EventCardView
+                EventIcon="&#x1F3B5;"
+                IconBackgroundColor="#F8E1F0"
+                EventName="Live Music Evening"
+                EventDate="Friday, 28 August 2026 - 7:00 PM"
+                Location="Wynyard Quarter, Auckland"
+                Category="MUSIC"
+                ViewDetailsClicked="OnViewDetailsClicked" />
+
+            <components:EventCardView
+                EventIcon="&#x1F3AE;"
+                IconBackgroundColor="#EEE3FF"
+                EventName="Gaming Competition"
+                EventDate="Saturday, 5 September 2026 - 11:00 AM"
+                Location="Aotea Centre, Auckland"
+                Category="GAMING"
+                ViewDetailsClicked="OnViewDetailsClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
