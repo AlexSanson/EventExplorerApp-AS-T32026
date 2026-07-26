@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+namespace EventExplorerApp.Views;
 
-namespace EventExplorerApp.Views
+public partial class SettingsPage : ContentPage
 {
-    internal class SettingsPage
-    {
-    }
+	public SettingsPage()
+	{
+		InitializeComponent();
+	}
 }
