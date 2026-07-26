@@ -1,14 +1,91 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+
 <Shell
     x:Class="EventExplorerApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:EventExplorerApp"
-    Title="EventExplorerApp">
+    xmlns:views="clr-namespace:EventExplorerApp.Views"
+    Title="Event Explorer"
+    FlyoutBehavior="Flyout">
 
-    <ShellContent
+    <Shell.FlyoutHeader>
+        <Grid
+            Padding="24"
+            HeightRequest="120"
+            BackgroundColor="{StaticResource Primary}">
+
+            <VerticalStackLayout VerticalOptions="Center">
+                <Label
+                    Text="Event Explorer"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+
+                <Label
+                    Text="Find your next event"
+                    TextColor="White" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem
         Title="Home"
-        ContentTemplate="{DataTemplate local:HomePage}"
-        Route="Views/HomePage" />
+        Route="home">
+
+        <ShellContent
+            Title="Home"
+            Route="homePage"
+            ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        Title="Events"
+        Route="events">
+
+        <ShellContent
+            Title="Events"
+            Route="eventsPage"
+            ContentTemplate="{DataTemplate views:EventsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        Title="Categories"
+        Route="categories">
+
+        <ShellContent
+            Title="Categories"
+            Route="categoriesPage"
+            ContentTemplate="{DataTemplate views:CategoriesPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        Title="Favourites"
+        Route="favourites">
+
+        <ShellContent
+            Title="Favourites"
+            Route="favouritesPage"
+            ContentTemplate="{DataTemplate views:FavouritesPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        Title="Settings"
+        Route="settings">
+
+        <ShellContent
+            Title="Settings"
+            Route="settingsPage"
+            ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem
+        Title="About"
+        Route="about">
+
+        <ShellContent
+            Title="About"
+            Route="aboutPage"
+            ContentTemplate="{DataTemplate views:AboutPage}" />
+    </FlyoutItem>
 
 </Shell>
